@@ -1,0 +1,31 @@
+{
+  "name": "activity-ranking-service",
+  "version": "0.1.0",
+  "description": "GraphQL API that ranks the next 7 days for skiing, surfing, outdoor and indoor sightseeing, for a given city.",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/infra/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "jest",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.2",
+    "ts-jest": "^29.1.5",
+    "tsx": "^4.15.6",
+    "typescript": "^5.4.5"
+  }
+}
