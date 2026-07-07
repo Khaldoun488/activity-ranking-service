@@ -35,6 +35,20 @@ jobs. In production: scheduled refresh (cron/EventBridge).
 - Indoor: deliberately the complement of outdoor — a rainy day is a museum day
 Weights are opinionated constants in one config file, easy to tune.
 
+## Scoring decisions (would check with PM)
+- **Skiing: snow supply is a GATE, not an additive weight.** NOTES originally
+  framed skiing as additive 60/25/15 (snow/temp/wind). But pure addition let a
+  warm, snowless, *calm* day score ~15 just for low wind — nonsense for
+  skiing. Changed to `score = snowSupply × dayQuality × 100`: no snow → 0,
+  whatever the temperature or wind. Given snow, dayQuality = base 60% + cold
+  25% + calm 15%. **PM question:** acceptable, or should ancillary factors
+  contribute a floor even with no snow? (I assumed a hard gate — matches how a
+  skier actually thinks.)
+- **Skiing: fresh snowfall weighted 2x standing depth** (2/3 vs 1/3 of snow
+  supply). City-level weather, not a resort; a city rarely holds a deep base,
+  so fresh snowfall is the stronger signal. A day with snowfall but zero
+  recorded `snow_depth_max` still scores well.
+
 ## Assumptions (would check with PM)
 - Ambiguous city → take first geocoding result. PM question: should we
   ask the user to disambiguate?
@@ -97,3 +111,10 @@ Fixtures saved:
 - `forecast-london.json` (full daily var set incl. `snow_depth_max`)
 - `marine-biarritz-coastal.json` (real waves),
   `marine-birmingham-inland-nulls.json` (all-null → not-applicable case)
+
+### 2026-07-07 — Skiing model changed from plan: additive → gate
+AI proposed switching snow from an addend to a multiplicative gate after a
+sanity-test failure (a warm, snowless, calm day scored 15 purely for low
+wind). Validated: snow is an existence condition for skiing, not a factor.
+Kept the 0.60 quality floor — with snow you can ski; temp/wind modulate
+above that. Saturation constants documented in scoring-config.ts.
