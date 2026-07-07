@@ -55,3 +55,45 @@ nearest-spot search, historical data.
 
 ## Process log
 (Running notes as I go — decisions, cuts, and why.)
+
+### 2026-07-07 — API probe before building the client
+Probed the live Open-Meteo APIs with curl; responses saved as fixtures in
+`tests/fixtures/`. What we learned:
+
+- **Geocoding is a ranked list.** `/v1/search?name=…&count=5` returns a
+  `results[]` array. Both London and Paris return the canonical big city as
+  `results[0]` (London GB pop ~9M first; Paris FR first), with same-name US
+  towns after. Confirms the "first result" disambiguation assumption is
+  sound. Each result carries `country`, `admin1`, `latitude`, `longitude`,
+  `timezone` — enough to log the assumption clearly.
+  - **Edge to handle:** a no-match query returns `{}` with **no `results`
+    key at all** (not an empty array). Client must treat missing `results`
+    as "city not found".
+
+- **SURPRISE — Marine API returns HTTP 200 with `null` values for inland
+  locations, not an error.** Biarritz (coastal) returns real
+  `wave_height_max` / `wave_period_max` numbers; Birmingham (inland) returns
+  the same 200 shape but every daily value is `null`. So "no marine data"
+  detection = **all wave values are null**, NOT a non-200 status or an error
+  body. This directly drives the surfing `applicable: false` rule — check for
+  nulls, never coerce null→0 (that would fake a flat-sea score).
+
+- **SURPRISE — `snow_depth` naming/unit.** NOTES data model says
+  `snow_depth`; the actual daily variable is **`snow_depth_max`** and its
+  unit is **metres**, not cm (whereas `snowfall_sum` is in **cm**). Scoring
+  config must not mix the two units. All daily snow variables confirmed
+  available in a single `daily=` request alongside temp/precip/wind/cloud.
+
+- **`cloud_cover_mean` exists as a daily variable** (unit %), so the outdoor
+  cloud-cover factor needs no hourly aggregation on our side.
+
+- **Grid snapping / echoed coords.** The API echoes back grid-snapped
+  `latitude`/`longitude` (e.g. London 51.50853 → 51.5, -0.12574 → -0.25) and
+  includes `utc_offset_seconds` + resolved `timezone`. We pass
+  `timezone=auto` so day boundaries are local to the queried point.
+
+Fixtures saved:
+- `geocoding-london.json`, `geocoding-paris-ambiguous.json`
+- `forecast-london.json` (full daily var set incl. `snow_depth_max`)
+- `marine-biarritz-coastal.json` (real waves),
+  `marine-birmingham-inland-nulls.json` (all-null → not-applicable case)

@@ -1,0 +1,43 @@
+{
+  "latitude": 43.541664,
+  "longitude": -1.5416565,
+  "generationtime_ms": 0.18036365509033203,
+  "utc_offset_seconds": 7200,
+  "timezone": "Europe/Paris",
+  "timezone_abbreviation": "GMT+2",
+  "elevation": 18.0,
+  "daily_units": {
+    "time": "iso8601",
+    "wave_height_max": "m",
+    "wave_period_max": "s"
+  },
+  "daily": {
+    "time": [
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10",
+      "2026-07-11",
+      "2026-07-12",
+      "2026-07-13"
+    ],
+    "wave_height_max": [
+      0.64,
+      0.70,
+      0.54,
+      0.70,
+      0.72,
+      0.72,
+      1.04
+    ],
+    "wave_period_max": [
+      7.55,
+      6.45,
+      7.55,
+      6.75,
+      8.60,
+      8.85,
+      7.00
+    ]
+  }
+}
