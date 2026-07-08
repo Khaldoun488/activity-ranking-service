@@ -71,3 +71,44 @@ export interface ForecastRepository {
   /** Marine rows for a location, ordered by date ([] when no coverage). */
   getMarineForecasts(locationId: number): StoredMarineForecast[];
 }
+
+// --- External weather clients (adapters live in infra) -----------------------
+
+export interface ResolvedLocation extends LocationInput {
+  /** Number of geocoding candidates; >1 means the name was ambiguous. */
+  matchCount: number;
+}
+
+export interface GeocodingClient {
+  /** Resolve a city name to a location; null when there is no match. */
+  geocode(city: string): Promise<ResolvedLocation | null>;
+}
+
+export interface DailyForecastResult {
+  timezone: string;
+  days: DayWeather[];
+}
+
+export interface ForecastClient {
+  fetchDailyForecast(
+    latitude: number,
+    longitude: number,
+  ): Promise<DailyForecastResult>;
+}
+
+export interface MarineForecastResult {
+  /** null when the location has no marine coverage (inland). */
+  marineData: MarineDayInput[] | null;
+}
+
+export interface MarineClient {
+  fetchMarineForecast(
+    latitude: number,
+    longitude: number,
+  ): Promise<MarineForecastResult>;
+}
+
+/** Minimal logger port — used to surface assumptions (ambiguity, staleness). */
+export interface Logger {
+  info(message: string): void;
+}
