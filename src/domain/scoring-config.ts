@@ -44,3 +44,71 @@ export const SKIING = {
   WIND_CALM_KMH: 20,
   WIND_STRONG_KMH: 60,
 } as const;
+
+export const SURFING = {
+  /**
+   * Wave height GATES the score (like snow gates skiing): a flat sea can't be
+   * surfed however clean the period or wind, so:
+   *
+   *   score = waveHeightFit(0–1) × dayQuality(0–1) × 100
+   *
+   * dayQuality, given a surfable wave: a base for having a wave (50%), plus
+   * swell period (25%) and wind (25%). Sums to 1.0 — mirrors the 50/25/25
+   * split from NOTES, with wave height promoted from addend to gate.
+   */
+  BASE: 0.5,
+  WEIGHT_PERIOD: 0.25,
+  WEIGHT_WIND: 0.25,
+
+  /**
+   * Wave height fit is a band, not "more is better". Below MIN the sea is
+   * flat (not surfable); IDEAL_MIN..IDEAL_MAX is the sweet spot; above MAX it
+   * is too big/dangerous for general surfing. Linear ramps at both edges.
+   */
+  WAVE_MIN_SURFABLE_M: 0.5, // under 0.5 m → flat, nothing to ride
+  WAVE_IDEAL_MIN_M: 1.0, // clean, rideable
+  WAVE_IDEAL_MAX_M: 2.5, // punchy but manageable
+  WAVE_MAX_SURFABLE_M: 4.0, // over 4 m → too big/closing out for most
+
+  /** Swell period: <5 s is messy windswell; ≥12 s is clean groundswell. */
+  PERIOD_POOR_S: 5,
+  PERIOD_GOOD_S: 12,
+
+  /** Wind: ≤10 km/h glassy/clean; ≥40 km/h blown out and choppy. */
+  WIND_CLEAN_KMH: 10,
+  WIND_BLOWN_KMH: 40,
+} as const;
+
+export const OUTDOOR = {
+  /**
+   * Rain GATES the score (graduated, not binary): a downpour ruins outdoor
+   * sightseeing whatever the temperature or clear spells, so precipitation
+   * multiplies rather than adds — but light drizzle only dents it.
+   *
+   *   score = dryness(0–1) × dayComfort(0–1) × 100
+   *
+   * dayComfort, given a dry day: a base for being dry (45%, precip's weight
+   * from NOTES lives here), plus temperature comfort (35%) and low cloud
+   * (20%). Sums to 1.0 — so a dry but cold, grey day still floors at ~45.
+   */
+  BASE: 0.45,
+  WEIGHT_TEMPERATURE: 0.35,
+  WEIGHT_CLOUD: 0.2,
+
+  /** Precipitation gate: ≤1 mm is effectively dry; ≥10 mm is a washout. */
+  PRECIP_DRY_MAX_MM: 1,
+  PRECIP_WASHOUT_MM: 10,
+
+  /**
+   * Temperature comfort is a BAND (too hot degrades like too cold): ideal
+   * 15–25 °C; no comfort credit at/below 5 °C or at/above 35 °C.
+   */
+  TEMP_IDEAL_MIN_C: 15,
+  TEMP_IDEAL_MAX_C: 25,
+  TEMP_COLD_ZERO_C: 5,
+  TEMP_HOT_ZERO_C: 35,
+
+  /** Cloud: ≤20% clear/sunny; ≥90% grey overcast. */
+  CLOUD_CLEAR_PCT: 20,
+  CLOUD_OVERCAST_PCT: 90,
+} as const;

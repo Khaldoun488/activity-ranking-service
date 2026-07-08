@@ -48,6 +48,26 @@ Weights are opinionated constants in one config file, easy to tune.
   supply). City-level weather, not a resort; a city rarely holds a deep base,
   so fresh snowfall is the stronger signal. A day with snowfall but zero
   recorded `snow_depth_max` still scores well.
+- **Surfing: wave height is a GATE and a BAND, not additive.** Same sanity
+  fix as skiing — a flat sea shouldn't score for clean period/wind alone.
+  `score = waveHeightFit × dayQuality × 100`, so flat sea → 0. Wave height is
+  scored as a *band* (not "bigger is better"): <0.5 m flat, 1.0–2.5 m ideal,
+  >4 m too big/dangerous → 0. Given a surfable wave, dayQuality = base 50% +
+  period 25% + wind 25%. **PM questions:** (1) are the surfable-band cutoffs
+  right for the target audience (these suit intermediate surfers; big-wave
+  chargers would want the >4 m penalty removed)? (2) wind here is the *land*
+  forecast max — no onshore/offshore direction from the marine API, so we
+  treat all strong wind as degrading. Good enough for v1?
+- **Outdoor: rain GATES (graduated, not binary).** A downpour ruins
+  sightseeing regardless of temperature or clear spells, so precipitation
+  multiplies rather than adds — but light drizzle only dents the score
+  (≤1 mm dry, ≥10 mm washout, linear between). `score = dryness × dayComfort
+  × 100`. Given a dry day, dayComfort = base 45% + temp comfort 35% + low
+  cloud 20%. **Temperature is a comfort BAND** (ideal 15–25 °C; 0 at ≤5 °C or
+  ≥35 °C) so too hot degrades like too cold. **PM note:** a dry-but-freezing
+  clear day still floors at ~45 (base + cloud) — crisp winter sightseeing is
+  arguably fine, but if the PM wants cold to bite harder, lower BASE or widen
+  the cold ramp.
 
 ## Assumptions (would check with PM)
 - Ambiguous city → take first geocoding result. PM question: should we
