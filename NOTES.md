@@ -68,6 +68,15 @@ Weights are opinionated constants in one config file, easy to tune.
   clear day still floors at ~45 (base + cloud) — crisp winter sightseeing is
   arguably fine, but if the PM wants cold to bite harder, lower BASE or widen
   the cold ramp.
+- **Indoor: complement of outdoor, but NOT 100 − outdoor.** Museums don't get
+  worse on a sunny day — an indoor day is never a bad idea, just more or less
+  compelling. So `score = (FLOOR + (1 − FLOOR) × outdoorBadness) × 100` with
+  **FLOOR = 0.45**: floors at ~45 on a perfect day, rises toward 100 as the
+  weather worsens. `outdoorBadness = 1 − outdoorGoodness`, reusing the outdoor
+  signals (rain/temp/cloud) — no weather constants duplicated. Guarantees
+  outdoor and indoor are never both terrible for the same day. **PM question:**
+  is 45 the right floor, or should a glorious day push indoor lower (say 30)
+  to sharpen the ranking?
 
 ## Assumptions (would check with PM)
 - Ambiguous city → take first geocoding result. PM question: should we
@@ -138,3 +147,25 @@ sanity-test failure (a warm, snowless, calm day scored 15 purely for low
 wind). Validated: snow is an existence condition for skiing, not a factor.
 Kept the 0.60 quality floor — with snow you can ski; temp/wind modulate
 above that. Saturation constants documented in scoring-config.ts.
+
+### 2026-07-07 — Domain layer complete: the four scorers
+
+| Scorer  | Gate               | Shape                                        |
+|---------|--------------------|----------------------------------------------|
+| Skiing  | snow supply        | fresh snow 2x depth, then quality            |
+| Surfing | wave height (band) | marine null -> not applicable                |
+| Outdoor | rain (graduated)   | temp comfort band                            |
+| Indoor  | none (floor 0.45)  | complement of outdoor badness                 |
+
+Common pattern that emerged: necessary conditions multiply (gates),
+qualitative factors add on top. Every departure from the plain NOTES
+weights came from a sanity test failing first (summer day scoring for
+low wind; flat sea scoring for clean period; downpour scoring for warm
+temps) — each is logged with its open PM question under "Scoring
+decisions".
+
+Systemic property, asserted in tests: outdoor and indoor are never both
+terrible for the same day (max >= 45, never both < 30) — indoor floors
+at 0.45 because a museum day is never a bad idea, just more or less
+compelling. Indoor reuses outdoor's exported signals — no duplicated
+constants.

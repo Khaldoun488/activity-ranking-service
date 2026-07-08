@@ -112,3 +112,18 @@ export const OUTDOOR = {
   CLOUD_CLEAR_PCT: 20,
   CLOUD_OVERCAST_PCT: 90,
 } as const;
+
+export const INDOOR = {
+  /**
+   * Indoor is the complement of outdoor, but NOT 100 − outdoor: museums and
+   * galleries don't get worse on a sunny day. An indoor day is never a bad
+   * idea, just more or less compelling, so it floors at 45 and rises toward
+   * 100 as the weather outside worsens:
+   *
+   *   score = (FLOOR + (1 − FLOOR) × outdoorBadness) × 100
+   *
+   * outdoorBadness = 1 − outdoorGoodness, reusing the outdoor signals (rain,
+   * temperature extremes, overcast) — no weather constants duplicated here.
+   */
+  FLOOR: 0.45,
+} as const;

@@ -18,6 +18,45 @@ function temperatureComfort(tempC: number): number {
   return descending(tempC, OUTDOOR.TEMP_IDEAL_MAX_C, OUTDOOR.TEMP_HOT_ZERO_C);
 }
 
+/** The raw outdoor sub-signals, each 0–1. Shared with the indoor scorer. */
+export interface OutdoorSignals {
+  /** 1 dry → 0 washout. */
+  dryness: number;
+  /** 1 comfortable → 0 temperature extreme. */
+  tempComfort: number;
+  /** 1 clear → 0 overcast. */
+  lowCloud: number;
+}
+
+export function outdoorSignals(day: DayWeather): OutdoorSignals {
+  return {
+    dryness: descending(
+      day.precipitationSumMm,
+      OUTDOOR.PRECIP_DRY_MAX_MM,
+      OUTDOOR.PRECIP_WASHOUT_MM,
+    ),
+    tempComfort: temperatureComfort(day.tempMaxC),
+    lowCloud: descending(
+      day.cloudCoverMeanPct,
+      OUTDOOR.CLOUD_CLEAR_PCT,
+      OUTDOOR.CLOUD_OVERCAST_PCT,
+    ),
+  };
+}
+
+/**
+ * Combined outdoor goodness in 0–1: rain GATES (multiplies) a comfort score
+ * of base (45%) + temperature band (35%) + low cloud (20%). This is the
+ * outdoor score / 100; the indoor scorer reuses it for outdoorBadness.
+ */
+export function outdoorGoodness(signals: OutdoorSignals): number {
+  const dayComfort =
+    OUTDOOR.BASE +
+    OUTDOOR.WEIGHT_TEMPERATURE * signals.tempComfort +
+    OUTDOOR.WEIGHT_CLOUD * signals.lowCloud;
+  return clamp01(signals.dryness * dayComfort);
+}
+
 /**
  * Score a day for outdoor sightseeing. Rain gates the score (graduated):
  * a washout scores ~0 whatever the temperature or skies. Given a dry day,
@@ -25,24 +64,7 @@ function temperatureComfort(tempC: number): number {
  * cloud (20%). Always applicable — city weather is always available.
  */
 export function scoreOutdoor(day: DayWeather): ActivityScore {
-  const dryness = descending(
-    day.precipitationSumMm,
-    OUTDOOR.PRECIP_DRY_MAX_MM,
-    OUTDOOR.PRECIP_WASHOUT_MM,
-  );
-  const tempSub = temperatureComfort(day.tempMaxC);
-  const cloudSub = descending(
-    day.cloudCoverMeanPct,
-    OUTDOOR.CLOUD_CLEAR_PCT,
-    OUTDOOR.CLOUD_OVERCAST_PCT,
-  );
-
-  const dayComfort =
-    OUTDOOR.BASE +
-    OUTDOOR.WEIGHT_TEMPERATURE * tempSub +
-    OUTDOOR.WEIGHT_CLOUD * cloudSub;
-
-  const score = Math.round(clamp01(dryness * dayComfort) * 100);
+  const score = Math.round(outdoorGoodness(outdoorSignals(day)) * 100);
 
   const reasons = [
     day.precipitationSumMm >= OUTDOOR.PRECIP_WASHOUT_MM
