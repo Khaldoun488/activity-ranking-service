@@ -169,3 +169,11 @@ terrible for the same day (max >= 45, never both < 30) — indoor floors
 at 0.45 because a museum day is never a bad idea, just more or less
 compelling. Indoor reuses outdoor's exported signals — no duplicated
 constants.
+
+### 2026-07-07 — SQLite storage
+Ports live in application/ (the app owns its interfaces; SQLite is an
+adapter). Clock injected — upserts take fetchedAt as a param, keeping
+storage mechanical and giving the TTL policy a clean, testable seam in
+the application layer. Marine nulls preserved through the DB (inland =
+no rows). Added timezone to locations (needed for local day boundaries).
+Repos integration-tested against :memory: — no DB mocks.
