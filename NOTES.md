@@ -78,6 +78,23 @@ Weights are opinionated constants in one config file, easy to tune.
   is 45 the right floor, or should a glorious day push indoor lower (say 30)
   to sharpen the ranking?
 
+## Application decisions (would check with PM)
+- **Upstream down + we hold stale data → serve stale, flagged.** If Open-Meteo
+  is unreachable but the DB has a previously-cached forecast (even older than
+  the 6h TTL), we return it with `stale: true` rather than failing the request.
+  A slightly-old ranking is far more useful than an error, and the flag lets
+  the client warn the user / decide. Only a **cold cache + upstream failure**
+  surfaces the error. **PM question:** is there a max staleness beyond which we
+  should hard-fail instead (e.g. > 48h)? Assumed no cap for v1.
+- **Marine freshness is tied to daily freshness.** Daily + marine are fetched
+  together, so a fresh daily cache implies fresh marine — avoids an inland city
+  (no marine rows) being re-fetched on every request just because "no rows"
+  looks like "never fetched".
+- **Location cached by name** (case-insensitive) to skip geocoding on repeat
+  queries. Geocoding results are effectively static, so no TTL on locations.
+- **Forecast window = latest 7 stored dates** (`slice(-7)`) — guards ranking
+  against row accumulation as the rolling window shifts day to day.
+
 ## Assumptions (would check with PM)
 - Ambiguous city → take first geocoding result. PM question: should we
   ask the user to disambiguate?
@@ -177,3 +194,21 @@ storage mechanical and giving the TTL policy a clean, testable seam in
 the application layer. Marine nulls preserved through the DB (inland =
 no rows). Added timezone to locations (needed for local day boundaries).
 Repos integration-tested against :memory: — no DB mocks.
+
+### 2026-07-08 — Application layer
+getActivityRankings wired: resolve (cached by name) -> lazy refresh
+(6h, injected clock) -> score -> shape. Days stay chronological with a
+per-activity competition rank (ties share the lower number) plus a
+bestDay summary — API consumers want a stable time axis; rank is data,
+not implicit order. All decisions recorded under "Application decisions"
+above. Ten paths tested with :memory: repos, stubbed clients and a
+controllable clock, including both upstream-down branches.
+
+### 2026-07-08 — Note on reading this file
+The sections above the process log are the original plan, kept as
+written. Where the build diverged, the divergence is recorded here in
+the log and in the decision sections (e.g. data model as-built:
+snow_depth_max in METRES, cloud_cover_mean %, timezone column on
+locations; scoring as-built: gate models per "Scoring decisions", not
+the original additive weights). The README carries the final as-built
+view; this file carries the story.
