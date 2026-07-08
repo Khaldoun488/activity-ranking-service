@@ -8,14 +8,17 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "tsx watch src/infra/server.ts",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
     "build": "tsc -p tsconfig.json",
     "test": "jest",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write ."
   },
   "dependencies": {
-    "better-sqlite3": "^12.11.1"
+    "better-sqlite3": "^12.11.1",
+    "graphql": "^16.14.2",
+    "graphql-yoga": "^5.21.2"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
