@@ -212,3 +212,14 @@ snow_depth_max in METRES, cloud_cover_mean %, timezone column on
 locations; scoring as-built: gate models per "Scoring decisions", not
 the original additive weights). The README carries the final as-built
 view; this file carries the story.
+
+### 2026-07-08 — Live output review: bestDay semantics fixed
+Reviewing the real Biarritz run surfaced a product quirk: skiing showed
+bestDay = first-day-at-score-0 in July ("best day to ski: Wednesday,
+score 0"). Fixed: bestDay is null when the week's best score is 0 —
+and applicable is now tracked separately (everApplicable), so the API
+distinguishes "never scoreable" (inland surfing) from "scoreable but
+no worthwhile day" (summer skiing). applicable exposed on the summary
+so clients don't have to scan days to tell the two nulls apart.
+Cosmetic reason-wording thresholds (e.g. "too hot" firing at +0.4°C
+over the band) logged as out of time-box.

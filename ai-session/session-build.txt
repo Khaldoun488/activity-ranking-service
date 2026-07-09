@@ -1,14 +1,6 @@
-╭─── Claude Code v2.1.185 ─────────────────────────────────────────────────────╮
-│                                                    │ What's new              │
-│               Welcome back khaldoun!               │ Added a "Dynamic workf… │
-│                                                    │ Added `workflow.run_id… │
-│                      ▗ ▗   ▖ ▖                     │ Fixed a crash in the i… │
-│                                                    │ /release-notes for more │
-│                        ▘▘ ▝▝                       │                         │
-│      Opus 4.8 · Claude Pro ·                       │                         │
-│      khaldoun.chahde@gmail.com's Organization      │                         │
-│           ~/dev/activity-ranking-service           │                         │
-╰──────────────────────────────────────────────────────────────────────────────╯
+▗ ▗   ▖ ▖  Claude Code v2.1.185
+           Opus 4.8 · Claude Pro
+  ▘▘ ▝▝    ~/dev/activity-ranking-service
 
  ▎ Meet Fable 5, our newest model for complex, long-running work. Switch anytime with /model.
  ▎ Included in your plan limits until Jul 13, then switch to usage credits to continue.
@@ -147,7 +139,8 @@
   from fighting the hand-written markdown deliverables. Then I'll remove the
   smoke test.
 
-⏺ Update(tsconfig.json)  ⎿  Added 1 line
+⏺ Update(tsconfig.json)
+  ⎿  Added 1 line
        7      "outDir": "dist",
        8      "rootDir": ".",
        9      "strict": true,
@@ -164,8 +157,7 @@
       6 +*.md                                                            
       7 +                                                                
 
-⏺ Bash(rm tests/smoke.test.ts)
-  ⎿  Done
+⏺ Bash(rm tests/smoke.test.ts)  ⎿  Done
 
 ⏺ Jest will now fail with "no tests found," so I'll add passWithNoTests for the
   skeleton stage, then re-verify lint is clean.
@@ -235,7 +227,7 @@
   Nothing is stubbed in src/ yet — the layer directories are empty and ready.
   Ready for the Open-Meteo client when you are.
 
-✻ Brewed for 1m 28s
+✻ Cooked for 1m 28s
 
 ※ recap: Building a GraphQL activity-ranking service; the tooling skeleton (package.json, TypeScript, Jest, ESLint, Prettier) is done and both test and lint pass clean. Next action is to build the Open-Meteo client, pending your review. (disable recaps in /config)
 
@@ -421,7 +413,8 @@
   All logged under a dated entry in NOTES.md's process log. Nothing committed.
   Ready to build the geocoding/forecast/marine client when you are.
 
-✻ Sautéed for 1m 25s
+✻ Cooked for 1m 25s
+
 ※ recap: Building a GraphQL activity-ranking service; skeleton and API-probe fixtures are done, with two gotchas logged (marine returns 200 with nulls inland, snow_depth is in metres). Next: build the Open-Meteo client for geocoding, forecast, and marine. (disable recaps in /config)
 
 ❯ Build the infra Open-Meteo clients (geocoding, forecast, marine) — TDD        
@@ -454,8 +447,7 @@
 
 ⏺ Now the shared fetch mock helper and the four test files.
 
-⏺ Write(tests/helpers/fetch-mock.ts)
-  ⎿  Wrote 25 lines to tests/helpers/fetch-mock.ts
+⏺ Write(tests/helpers/fetch-mock.ts)  ⎿  Wrote 25 lines to tests/helpers/fetch-mock.ts
         API calls.lpers to stub global fetch with fixture data — no live 
       2 import { readFileSync } from 'node:fs';
       3 import { join } from 'node:path';
@@ -619,6 +611,7 @@
        9  * Fetch the 7-day marine forecast for a point.
       10  *
      … +39 lines (ctrl+o to expand)
+
 ⏺ Write(src/infra/open-meteo/index.ts)
   ⎿  Wrote 13 lines to src/infra/open-meteo/index.ts
        1 export { fetchJson } from './http';
@@ -747,8 +740,7 @@
   Nothing committed. Ready for the application layer (city resolution →
   cache/fetch → scoring) or the SQLite storage next.
 
-✻ Worked for 3m 20s
-
+✻ Churned for 3m 20s
 ❯ Now the domain layer — pure functions only, full TDD. Build the four scorers  
   (skiing, surfing, outdoor, indoor) per NOTES.md weights, all constants in     
   src/domain/scoring-config.ts with unit-suffixed names. Contract: each scorer  
@@ -918,7 +910,8 @@
       36    /** Fresh snowfall: 0 cm → no credit; full credit at/above 10
            cm. */
 
-⏺ Update(src/domain/skiing.ts)  ⎿  Added 14 lines, removed 11 lines
+⏺ Update(src/domain/skiing.ts)
+  ⎿  Added 14 lines, removed 11 lines
        1  import { SKIING } from './scoring-config';
        2 -import { ascending, descending, toScore } from './scoring-math'
          -;                                                              
@@ -1070,7 +1063,7 @@
   Nothing committed. Say the word and I'll do surfing next (marine null →
   applicable: false).
 
-✻ Baked for 3m 43s
+✻ Cogitated for 3m 43s
 
 ※ recap: Building the Activity Ranking Service domain layer: four TDD weather scorers. Skiing is done and passing (5 tests, lint clean), with snow reworked as a gate. Next action is the surfing scorer, where null marine data returns applicable: false. (disable recaps in /config)
 
@@ -1158,8 +1151,7 @@
      … +95 lines (ctrl+o to expand)
 
 ⏺ Bash(npm test -- surfing 2>&1 | grep -E "Cannot find module|Tests:|FAIL" |
-      head)
-  ⎿  FAIL src/domain/surfing.test.ts
+      head)  ⎿  FAIL src/domain/surfing.test.ts
          Cannot find module './surfing' from 'src/domain/surfing.test.ts'
      Tests:       0 total
 
@@ -1293,7 +1285,7 @@
   Nothing committed. Ready for outdoor next (then indoor as its documented
   complement).
 
-✻ Brewed for 2m 28s
+✻ Crunched for 2m 28s
 
 ※ recap: Building a GraphQL activity-ranking service; the domain scorers are in progress with skiing and surfing done and passing tests. Next up is writing the outdoor sightseeing scorer, TDD style, followed by indoor as its complement.
 
@@ -1317,7 +1309,8 @@
 
   Let me add the OUTDOOR config, write failing tests, then implement.
 
-⏺ Update(src/domain/scoring-config.ts)  ⎿  Added 34 lines
+⏺ Update(src/domain/scoring-config.ts)
+  ⎿  Added 34 lines
        78    WIND_CLEAN_KMH: 10,
        79    WIND_BLOWN_KMH: 40,
        80  } as const;
@@ -1507,7 +1500,7 @@
   Nothing committed. Ready for indoor — the deliberate complement of outdoor —
   to finish the four scorers.
 
-✻ Sautéed for 2m 15s
+✻ Baked for 2m 15s
 
 ※ recap: We're building a GraphQL activity-ranking service and just finished three of four domain scorers (skiing, surfing, outdoor), all TDD with 30 tests passing. Next: build the indoor sightseeing scorer as the documented complement of outdoor.
 
@@ -1564,7 +1557,6 @@
 
 ⏺ Now refactor outdoor.ts to expose outdoorSignals and outdoorGoodness
   (behaviour-preserving for outdoor):
-
   Read 1 file (ctrl+o to expand)
 
 ⏺ Update(src/domain/outdoor.ts)
@@ -1704,7 +1696,8 @@
 ⏺ All 6 pass, tsc clean. Full suite + lint, add a domain barrel export, and log
   the decision:
 
-⏺ Write(src/domain/index.ts)  ⎿  Wrote 5 lines to src/domain/index.ts
+⏺ Write(src/domain/index.ts)
+  ⎿  Wrote 5 lines to src/domain/index.ts
       1 export { scoreSkiing } from './skiing';
       2 export { scoreSurfing } from './surfing';
       3 export { scoreOutdoor } from './outdoor';
@@ -1804,7 +1797,7 @@
   up would be the application layer (resolve city → cache/fetch forecast → score
   all days) and SQLite storage, whenever you're ready.
 
-✻ Crunched for 2m 49s
+✻ Churned for 2m 49s
 
 ※ recap: Building a GraphQL activity-ranking service; the four domain scorers (skiing, surfing, outdoor, indoor) are done, TDD, all 36 tests passing. Next up is the application layer that resolves a city, fetches or caches its forecast, and scores all days.
 
@@ -1907,7 +1900,6 @@
        9 
       10 interface ForecastRow {
      … +114 lines (ctrl+o to expand)
-
 ⏺ Now the storage barrel and the in-memory integration tests:
 
 ⏺ Write(src/infra/storage/index.ts)
@@ -1999,7 +1991,7 @@
   cache-or-fetch (6h lazy refresh using the injected clock) → score all days —
   whenever you are.
 
-✻ Baked for 3m 46s
+✻ Crunched for 3m 46s
 
 ❯ Application layer now — the use case that ties it together.                   
   getActivityRankings(city): (1) resolve city via                               
@@ -2017,6 +2009,7 @@
   path, city-not-found path. One decision to log in NOTES: what happens when    
   Open-Meteo is down but we hold stale data — my call: serve stale with a       
   staleness flag rather than fail; implement that. Stop when tests pass.        
+
 ⏺ The application layer — this ties everything together. I'll add the client
   ports + logger to ports.ts, an application error, the use case with lazy
   refresh + ranking + stale-fallback, thin infra adapters for real wiring, and
@@ -2209,7 +2202,6 @@
       25    id: 2643743,
 
 ⏺ Actually cleaner to just drop the unused import rather than void it:
-
 ⏺ Update(src/application/rankings.test.ts)
   ⎿  Added 1 line, removed 5 lines
       1 -import {                                                        
@@ -2248,6 +2240,7 @@
 
 ⏺ Update(NOTES.md)
   ⎿  Error editing file
+
   Read 1 file (ctrl+o to expand)
 
 ⏺ Update(NOTES.md)
@@ -2337,7 +2330,7 @@
   (src/infra/server.ts) — schema + resolver wiring the real adapters to
   getActivityRankings, plus the init-schema on startup — whenever you're ready.
 
-✻ Baked for 6m 0s
+✻ Worked for 6m 0s
 
 ※ recap: Building a GraphQL activity-ranking service (skiing/surfing/sightseeing) in layered TypeScript. Domain, SQLite storage, and application layers are done and fully tested (55 passing). Next: build the GraphQL server wiring the real adapters to getActivityRankings, with init-schema on startup.
 
@@ -2477,7 +2470,6 @@
          ✓ maps an unknown city to a CITY_NOT_FOUND GraphQL error (9 ms)
          ✓ maps a cold-cache upstream outage to UPSTREAM_UNAVAILABLE (4 ms)
      Tests:       3 passed, 3 total
-
 ⏺ All 3 pass, including both error codes. Full gate + confirm the server boots
   for real:
 
@@ -2499,6 +2491,7 @@
        requireStack: [ '/private/tmp/smoke.ts' ]
      }
      … +2 lines (ctrl+o to expand)
+
 ⏺ The temp file couldn't resolve project-relative imports from /tmp. Let me put
   it in the project root:
 
@@ -2556,7 +2549,7 @@
   (the trail is a deliverable per CLAUDE.md — I've held off committing
   throughout as you've been reviewing each step).
 
-✻ Crunched for 3m 39s
+✻ Baked for 3m 39s
 
 ※ recap: Building a GraphQL activity-ranking service (weather-based scores for skiing/surfing/sightseeing) across domain, infra, application, and GraphQL layers. All four layers are complete with 58 passing tests. Next action: make the first git commits, since the commit trail is a required deliverable.
 
@@ -3074,6 +3067,513 @@
 
   README is 119 lines (under the 120 cap), and NOTES.md remains untouched.
 
-✻ Worked for 49s
+✻ Sautéed for 49s
 
 ※ recap: The Collinson activity-ranking take-home is fully built and tested across all four layers, with the README now showing genuine live Open-Meteo output. The next action is laying down the conventional git commit trail, which you asked me to hold until now.
+
+❯ /export                                                                       
+  ⎿  Conversation exported to: /Users/khaldounchahde/dev/activity-ranking-service
+     /2026-07-08-120743-local-command-caveatcaveat-the-messages-below.txt
+
+※ recap: The Collinson activity-ranking take-home is feature-complete across all four layers with 58 passing tests and a finished README. The one remaining step is laying down the conventional-commit git history, which I've held off on pending your go-ahead.
+
+❯ /usage 
+  ⎿  Settings dialog dismissed
+
+❯ /login                                                                        
+  ⎿  Login successful
+
+❯ In the summary, bestDay and bestScore semantics: when the best score across   
+  the week is 0, return bestDay: null (nothing worth doing) — mirror the        
+  not-applicable case. Update tests, and re-capture the README example since it 
+  shows skiing bestDay at score 0.                                              
+
+⏺ The change is clear: a best-score of 0 should mirror the not-applicable case
+  with bestDay: null. This also means I must decouple the summary's applicable
+  flag from bestDay — skiing in summer is applicable (city weather exists) but
+  has no worthwhile day. Let me update the use case.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/application/rankings.ts)
+  ⎿  Added 8 lines, removed 8 lines
+      208      })),
+      209    }));
+      210  
+      211 -  // 4b. Per-activity summary: best applicable day for quick c
+          -onsumption.                                                   
+      211 +  // 4b. Per-activity summary: best worthwhile day for quick c
+          +onsumption.                                                   
+      212 +  // bestDay is null when nothing is worth doing — either the 
+          +activity is never                                             
+      213 +  // applicable (e.g. surfing inland) OR every day scores 0 (e
+          +.g. skiing in                                                 
+      214 +  // summer). Only a strictly-positive score counts as a "best
+          + day".                                                        
+      215    const summaries: ActivitySummary[] = ACTIVITIES.map((activit
+           y) => {
+      216      let bestDay: string | null = null;
+      214 -    let bestScore = -1;                                       
+      217 +    let bestScore = 0;                                        
+      218 +    let everApplicable = false;                               
+      219      for (const s of scored) {
+      220        const sc = s.scores[activity];
+      221 +      if (sc.applicable) everApplicable = true;               
+      222        if (sc.applicable && sc.score > bestScore) {
+      223          bestScore = sc.score;
+      224          bestDay = s.date;
+      225        }
+      226      }
+      222 -    return {                                                  
+      223 -      activity,                                               
+      224 -      bestDay,                                                
+      225 -      bestScore: bestDay ? bestScore : 0,                     
+      226 -      applicable: bestDay !== null,                           
+      227 -    };                                                        
+      227 +    return { activity, bestDay, bestScore, applicable: everApp
+          +licable };                                                    
+      228    });
+      229  
+      230    return {
+
+⏺ Now update the ActivitySummary doc comment to reflect the new semantics:
+
+⏺ Update(src/application/rankings.ts)
+  ⎿  Added 6 lines, removed 1 line
+      44  
+      45  export interface ActivitySummary {
+      46    activity: Activity;
+      47 -  /** Date of the best (highest-scoring) applicable day; null i
+         -f never applicable. */                                         
+      47 +  /**                                                          
+      48 +   * Date of the best worthwhile day; null when nothing is wort
+         +h doing —                                                      
+      49 +   * either never applicable (surfing inland) or every day scor
+         +es 0.                                                          
+      50 +   */                                                          
+      51    bestDay: string | null;
+      52 +  /** The best day's score, or 0 when bestDay is null. */      
+      53    bestScore: number;
+      54 +  /** Whether the activity was applicable on any day (distinct 
+         +from bestDay). */                                              
+      55    applicable: boolean;
+      56  }
+      57  
+
+⏺ Now let me update the tests. Let me look at the relevant assertions:
+
+  Searched for 1 pattern (ctrl+o to expand)
+⏺ The existing surfing assertions still hold. Now let me add a test for the new
+  score-0 case (skiing in summer: applicable but no worthwhile day). Let me read
+  the inland test for context:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ The default sevenDays() is mild summer weather, so skiing scores 0 all week —
+  ideal for the new case. Let me add a dedicated test and also strengthen the
+  inland test to cover the distinction (not-applicable vs applicable-but-zero):
+
+⏺ Update(src/application/rankings.test.ts)
+  ⎿  Added 23 lines
+      231      const surfSummary = result.summaries.find((s) => s.activit
+           y === 'surfing')!;
+      232      expect(surfSummary.applicable).toBe(false);
+      233      expect(surfSummary.bestDay).toBeNull();
+      234 +    expect(surfSummary.bestScore).toBe(0);                    
+      235      // No marine rows persisted.
+      236      expect(deps.forecasts.getMarineForecasts(BIARRITZ.id)).toE
+           qual([]);
+      237      db.close();
+      238    });
+      239  
+      240 +  it('summary bestDay is null when every day scores 0, though 
+          +applicable', async () => {                                    
+      241 +    // Mild summer week → skiing scores 0 all week (applicable
+          +, nothing worth doing).                                       
+      242 +    const geocoding = stubGeocoding(LONDON);                  
+      243 +    const forecastClient = stubForecast(sevenDays());         
+      244 +    const marineClient = stubMarine(NO_MARINE);               
+      245 +    const { deps, db } = makeDeps({ geocoding, forecastClient,
+          + marineClient });                                             
+      246 +                                                              
+      247 +    const result = await getActivityRankings('London', deps); 
+      248 +                                                              
+      249 +    // Every skiing day is applicable but scores 0.           
+      250 +    for (const d of result.days) {                            
+      251 +      const skiing = d.activities.find((a) => a.activity === '
+          +skiing')!;                                                    
+      252 +      expect(skiing.applicable).toBe(true);                   
+      253 +      expect(skiing.score).toBe(0);                           
+      254 +    }                                                         
+      255 +    const skiSummary = result.summaries.find((s) => s.activity
+          + === 'skiing')!;                                              
+      256 +    expect(skiSummary.applicable).toBe(true); // distinct from
+          + surfing-inland                                               
+      257 +    expect(skiSummary.bestDay).toBeNull(); // nothing worth do
+          +ing → null                                                    
+      258 +    expect(skiSummary.bestScore).toBe(0);                     
+      259 +    db.close();                                               
+      260 +  });                                                         
+      261 +                                                              
+      262    it('coastal city: marine data drives surfable summaries', as
+           ync () => {
+      263      const geocoding = stubGeocoding(BIARRITZ);
+      264      const forecastClient = stubForecast(sevenDays());
+
+⏺ Bash(npx jest rankings 2>&1 | grep -E "Tests:|✓|✕" | head -30)
+  ⎿      ✓ cache-miss (cold): geocodes, fetches, persists, and ranks 7 days
+      (17 ms)
+         ✓ cache-hit: serves fresh cache without calling geocoding or clien
+     … +15 lines (ctrl+o to expand)
+
+⏺ All 11 pass, including the new case. Now full gate, then re-capture the
+  README:
+
+⏺ Bash(cd /Users/khaldounchahde/dev/activity-ranking-service
+      npm run format >/dev/null 2>&1…)
+  ⎿  === test ===
+     Test Suites: 11 passed, 11 total
+     Tests:       59 passed, 59 total
+     … +5 lines (ctrl+o to expand)
+  ⎿  (timeout 2m)
+
+⏺ 59 tests pass (was 58, +1 new), clean. Now re-capture the live README example
+  — it should now show skiing bestDay: null:
+
+⏺ Bash(cd /Users/khaldounchahde/dev/activity-ranking-service
+      cat > _live_smoke.ts <<'EOF'…)
+  ⎿  Ambiguous city "Biarritz": 4 matches — assuming first result (Biarritz
+     , France).
+     HTTP 200
+     … +67 lines (ctrl+o to expand)
+
+⏺ Skiing now correctly shows bestDay: null. Let me grab the indoor entry for the
+  first day to complete the example:
+
+⏺ Bash(cd /Users/khaldounchahde/dev/activity-ranking-service
+      cat > _live_smoke.ts <<'EOF'…)
+  ⎿  Ambiguous city "Biarritz": 4 matches — assuming first result (Biarritz
+     , France).
+     {
+     … +8 lines (ctrl+o to expand)
+
+⏺ Now I have the full genuine first-day data. Let me update the README example:
+
+⏺ Update(README.md)
+  ⎿  Added 10 lines, removed 10 lines
+      33        "location": { "name": "Biarritz", "country": "France", "t
+          imezone": "Europe/Paris" },
+      34        "stale": false,
+      35        "summary": [
+      36 -        { "activity": "skiing",  "bestDay": "2026-07-08", "best
+         -Score": 0 },                                                   
+      37 -        { "activity": "surfing", "bestDay": "2026-07-13", "best
+         -Score": 61 },                                                  
+      38 -        { "activity": "outdoor", "bestDay": "2026-07-09", "best
+         -Score": 89 },                                                  
+      36 +        { "activity": "skiing",  "bestDay": null,         "best
+         +Score": 0 },                                                   
+      37 +        { "activity": "surfing", "bestDay": "2026-07-12", "best
+         +Score": 75 },                                                  
+      38 +        { "activity": "outdoor", "bestDay": "2026-07-09", "best
+         +Score": 90 },                                                  
+      39          { "activity": "indoor",  "bestDay": "2026-07-11", "best
+          Score": 67 }
+      40        ],
+      41        "days": [
+      42          {
+      43 -          "date": "2026-07-08",                                
+      43 +          "date": "2026-07-09",                                
+      44            "activities": [
+      45              { "activity": "skiing",  "score": 0,  "applicable":
+           true, "rank": 1,
+      46 -              "reasons": ["No fresh snowfall", "No base snow on
+         - the ground", "25.2°C — too warm, snow won't last", "Wind 13.4k
+         -m/h"] },                                                       
+      47 -            { "activity": "surfing", "score": 28, "applicable":
+         - true, "rank": 3,                                              
+      48 -              "reasons": ["0.68m swell", "6.4s period", "Wind 1
+         -3.4km/h"] },                                                   
+      49 -            { "activity": "outdoor", "score": 86, "applicable":
+         - true, "rank": 2,                                              
+      50 -              "reasons": ["Dry", "25.2°C — too hot", "65% cloud
+         -"] },                                                          
+      51 -            { "activity": "indoor",  "score": 52, "applicable":
+         - true, "rank": 6,                                              
+      46 +              "reasons": ["No fresh snowfall", "No base snow on
+         + the ground", "25.8°C — too warm, snow won't last", "Wind 27.3k
+         +m/h"] },                                                       
+      47 +            { "activity": "surfing", "score": 9,  "applicable":
+         + true, "rank": 6,                                              
+      48 +              "reasons": ["0.56m swell", "7.9s period", "Wind 2
+         +7.3km/h"] },                                                   
+      49 +            { "activity": "outdoor", "score": 90, "applicable":
+         + true, "rank": 1,                                              
+      50 +              "reasons": ["Dry", "25.8°C — too hot", "46% cloud
+         +"] },                                                          
+      51 +            { "activity": "indoor",  "score": 51, "applicable":
+         + true, "rank": 7,                                              
+      52                "reasons": ["Fine weather outside — indoor sights
+           still worthwhile"] }
+      53            ]
+      54          }
+
+⏺ The example now demonstrates the new semantic (skiing bestDay: null in
+  summer). Let me tweak the caption to point that out, since it's a nice
+  illustration:
+
+⏺ Update(README.md)
+  ⎿  Added 2 lines, removed 1 line
+      24  ```
+      25  
+      26  Genuine live response (trimmed to the summary + first day; live
+           runs return all 7). This is
+      27 -**live Open-Meteo data**, so scores and dates differ day to day
+         -:                                                              
+      27 +**live Open-Meteo data**, so scores and dates differ day to day
+         + — here a July week gives skiing                               
+      28 +`bestDay: null` (applicable, but no day worth it):             
+      29  
+      30  ```json
+      31  {
+
+⏺ Bash(echo "README lines: $(wc -l < README.md)"; [ -z "$(git diff NOTES.md)" ]
+      && echo "NOTES.md untouched ✓"; echo "--- final test count ---"; npm test
+      2>&1 | grep -…)
+  ⎿  README lines:      120
+     NOTES.md untouched ✓
+     --- final test count ---
+     Tests:       59 passed, 59 total
+
+⏺ README is exactly 120 — the limit is under 120, so let me trim one line by
+  tightening that caption:
+
+⏺ Update(README.md)
+  ⎿  Added 2 lines, removed 3 lines
+      23  }
+      24  ```
+      25  
+      26 -Genuine live response (trimmed to the summary + first day; live
+         - runs return all 7). This is                                   
+      27 -**live Open-Meteo data**, so scores and dates differ day to day
+         - — here a July week gives skiing                               
+      28 -`bestDay: null` (applicable, but no day worth it):             
+      26 +Genuine **live Open-Meteo data** (trimmed to summary + first da
+         +y; live runs return all 7), so                                 
+      27 +scores and dates differ day to day — here a July week gives ski
+         +ing `bestDay: null` (applicable, no day worth it):             
+      28  
+      29  ```json
+      30  {
+
+⏺ Bash(echo "README lines: $(wc -l < README.md)")
+  ⎿  README lines:      119
+
+⏺ Done. Summary of the change:
+
+  Behaviour change
+
+  bestDay is now null whenever the best score across the week is 0, mirroring
+  the not-applicable case — nothing worth doing.
+
+  Critically, I decoupled applicable from bestDay in the summary. There are now
+  two distinct "no best day" reasons:
+  - surfing inland → applicable: false, bestDay: null (never scoreable)
+  - skiing in summer → applicable: true, bestDay: null, bestScore: 0 (scoreable,
+  but no worthwhile day)
+
+  Previously applicable was derived from bestDay !== null, which would have
+  wrongly flipped skiing to not-applicable. The new logic tracks everApplicable
+  separately and only counts a strictly-positive score as a best day.
+
+  Tests
+
+  - Strengthened the inland test (asserts bestScore: 0 too)
+  - Added summary bestDay is null when every day scores 0, though applicable —
+  verifies skiing over a mild summer week: every day applicable: true / score: 
+  0, but summary bestDay: null, bestScore: 0, applicable: true
+  - 59 tests pass (was 58), tsc + lint clean
+
+  README
+
+  Re-captured with a genuine live Open-Meteo call — the July Biarritz week now
+  shows skiing bestDay: null / bestScore: 0, a real demonstration of the new
+  semantic. Caption notes it's live data (scores/dates vary) and calls out the
+  null case. 119 lines, NOTES.md untouched.
+
+  One thing worth surfacing: the GraphQL ActivitySummary type exposes activity,
+  bestDay, bestScore but not applicable — so from the API a client distinguishes
+  the two null cases by looking at whether the activity ever appears applicable
+  in days. If you'd like applicable (or a reason) exposed on the summary
+  itself, that's a small schema addition — say the word.
+
+✻ Brewed for 2m 28s
+
+❯ Yes — expose applicable on ActivitySummary (from the everApplicable you       
+  already track). Update the schema, the e2e test assertions, and re-capture    
+  the README example one last time. Then stop — that's the final change.        
+
+⏺ I'll expose applicable on the summary. The application already returns it — I
+  just need to add it to the GraphQL SDL, assert it in the e2e test, and
+  re-capture the README.
+⏺ Update(src/infra/graphql/schema.ts)
+  ⎿  Added 3 lines, removed 1 line
+      44  
+      45    type ActivitySummary {
+      46      activity: String!
+      47 -    "Date of the best applicable day, or null if never applicab
+         -le."                                                           
+      47 +    "Whether the activity was applicable on any day (distinct f
+         +rom bestDay)."                                                 
+      48 +    applicable: Boolean!                                       
+      49 +    "Date of the best worthwhile day; null if never applicable 
+         +or every day scores 0."                                        
+      50      bestDay: String
+      51      bestScore: Int!
+      52    }
+
+⏺ Now the e2e test assertions. Let me find the summary section:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/infra/graphql/server.test.ts)
+  ⎿  Added 1 line
+       98        }
+       99        summary {
+      100          activity
+      101 +        applicable                                            
+      102          bestDay
+      103          bestScore
+      104        }
+
+⏺ Now the assertions block for summaries:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/infra/graphql/server.test.ts)
+  ⎿  Added 10 lines
+      177      const outdoorSummary = r.summary.find(
+      178        (s: { activity: string }) => s.activity === 'outdoor',
+      179      );
+      180 +    expect(outdoorSummary.applicable).toBe(true);             
+      181      expect(outdoorSummary.bestDay).not.toBeNull();
+      182      expect(typeof outdoorSummary.bestScore).toBe('number');
+      183 +    // Inland → surfing never applicable.                     
+      184      const surfSummary = r.summary.find(
+      185        (s: { activity: string }) => s.activity === 'surfing',
+      186      );
+      187 +    expect(surfSummary.applicable).toBe(false);               
+      188      expect(surfSummary.bestDay).toBeNull();
+      189 +    // Mild summer week → skiing applicable but no worthwhile 
+          +day.                                                          
+      190 +    const skiSummary = r.summary.find(                        
+      191 +      (s: { activity: string }) => s.activity === 'skiing',   
+      192 +    );                                                        
+      193 +    expect(skiSummary.applicable).toBe(true);                 
+      194 +    expect(skiSummary.bestDay).toBeNull();                    
+      195 +    expect(skiSummary.bestScore).toBe(0);                     
+      196    });
+      197  
+      198    it('maps an unknown city to a CITY_NOT_FOUND GraphQL error',
+            async () => {
+
+⏺ Bash(cd /Users/khaldounchahde/dev/activity-ranking-service
+      npm run format >/dev/null 2>&1…)
+  ⎿  === test ===
+     Test Suites: 11 passed, 11 total
+     Tests:       59 passed, 59 total
+     … +5 lines (ctrl+o to expand)
+  ⎿  (timeout 2m)
+
+⏺ All 59 pass, clean. Now re-capture the README example with applicable in the
+  summary query:
+
+⏺ Bash(cd /Users/khaldounchahde/dev/activity-ranking-service
+      cat > _live_smoke.ts <<'EOF'…)
+  ⎿  Ambiguous city "Biarritz": 4 matches — assuming first result (Biarritz
+     , France).
+     HTTP 200
+     … +87 lines (ctrl+o to expand)
+
+⏺ Consistent live data with applicable now present. Let me update the README —
+  both the query and the response JSON:
+
+⏺ Update(README.md)
+  ⎿  Added 1 line, removed 1 line
+      17    rankings(city: "Biarritz") {
+      18      location { name country timezone }
+      19      stale
+      20 -    summary { activity bestDay bestScore }                     
+      20 +    summary { activity applicable bestDay bestScore }          
+      21      days { date activities { activity score applicable rank rea
+          sons } }
+      22    }
+      23  }
+
+⏺ Update(README.md)
+  ⎿  Added 4 lines, removed 4 lines
+      33        "location": { "name": "Biarritz", "country": "France", "t
+          imezone": "Europe/Paris" },
+      34        "stale": false,
+      35        "summary": [
+      36 -        { "activity": "skiing",  "bestDay": null,         "best
+         -Score": 0 },                                                   
+      37 -        { "activity": "surfing", "bestDay": "2026-07-12", "best
+         -Score": 75 },                                                  
+      38 -        { "activity": "outdoor", "bestDay": "2026-07-09", "best
+         -Score": 90 },                                                  
+      39 -        { "activity": "indoor",  "bestDay": "2026-07-11", "best
+         -Score": 67 }                                                   
+      36 +        { "activity": "skiing",  "applicable": true, "bestDay":
+         + null,         "bestScore": 0 },                               
+      37 +        { "activity": "surfing", "applicable": true, "bestDay":
+         + "2026-07-12", "bestScore": 75 },                              
+      38 +        { "activity": "outdoor", "applicable": true, "bestDay":
+         + "2026-07-09", "bestScore": 90 },                              
+      39 +        { "activity": "indoor",  "applicable": true, "bestDay":
+         + "2026-07-11", "bestScore": 67 }                               
+      40        ],
+      41        "days": [
+      42          {
+
+⏺ Bash(cd /Users/khaldounchahde/dev/activity-ranking-service
+      echo "README lines: $(wc -l < README.md)"…)
+  ⎿  README lines:      119
+     NOTES.md untouched ✓
+     === final gate ===
+     … +3 lines (ctrl+o to expand)
+  ⎿  (timeout 2m)
+
+⏺ Done — that's the final change.
+
+  What changed
+
+  - Schema (src/infra/graphql/schema.ts): ActivitySummary now exposes
+  applicable: Boolean!, sourced from the everApplicable the use case already
+  tracks. No resolver change needed — the application's summary object already
+  carries the field, so Yoga's default field resolution picks it up.
+  - E2E test (server.test.ts): the query now selects applicable, and the "valid
+  city" test asserts all three summary states through the API:
+    - outdoor → applicable: true, bestDay set
+    - surfing (inland) → applicable: false, bestDay: null
+    - skiing (summer) → applicable: true, bestDay: null, bestScore: 0
+  - README: re-captured with a genuine live Open-Meteo call; the summary query
+  and JSON both now include applicable.
+
+  Final state
+
+  - 59 tests pass, tsc clean, lint clean
+  - README 119 lines (under 120), NOTES.md untouched
+
+  The API now lets a client distinguish the two "no best day" cases directly on
+  the summary: applicable: false (never scoreable, e.g. surfing inland) vs
+  applicable: true with bestDay: null (scoreable but nothing worthwhile this
+  week, e.g. skiing in July).
+
+  The service is complete across all four layers. The only outstanding item
+  remains the git commit trail, which I've deliberately left untouched for you
+  throughout.
+
+✻ Worked for 1m 25s
+
+※ recap: The Activity Ranking Service take-home is complete across all four layers, with 59 passing tests, clean lint/types, and a live-data README. The next action is creating the git commit trail, which I've left for you.

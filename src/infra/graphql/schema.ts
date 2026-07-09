@@ -44,7 +44,9 @@ export const typeDefs = /* GraphQL */ `
 
   type ActivitySummary {
     activity: String!
-    "Date of the best applicable day, or null if never applicable."
+    "Whether the activity was applicable on any day (distinct from bestDay)."
+    applicable: Boolean!
+    "Date of the best worthwhile day; null if never applicable or every day scores 0."
     bestDay: String
     bestScore: Int!
   }

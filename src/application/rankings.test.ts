@@ -231,8 +231,31 @@ describe('getActivityRankings', () => {
     const surfSummary = result.summaries.find((s) => s.activity === 'surfing')!;
     expect(surfSummary.applicable).toBe(false);
     expect(surfSummary.bestDay).toBeNull();
+    expect(surfSummary.bestScore).toBe(0);
     // No marine rows persisted.
     expect(deps.forecasts.getMarineForecasts(BIARRITZ.id)).toEqual([]);
+    db.close();
+  });
+
+  it('summary bestDay is null when every day scores 0, though applicable', async () => {
+    // Mild summer week → skiing scores 0 all week (applicable, nothing worth doing).
+    const geocoding = stubGeocoding(LONDON);
+    const forecastClient = stubForecast(sevenDays());
+    const marineClient = stubMarine(NO_MARINE);
+    const { deps, db } = makeDeps({ geocoding, forecastClient, marineClient });
+
+    const result = await getActivityRankings('London', deps);
+
+    // Every skiing day is applicable but scores 0.
+    for (const d of result.days) {
+      const skiing = d.activities.find((a) => a.activity === 'skiing')!;
+      expect(skiing.applicable).toBe(true);
+      expect(skiing.score).toBe(0);
+    }
+    const skiSummary = result.summaries.find((s) => s.activity === 'skiing')!;
+    expect(skiSummary.applicable).toBe(true); // distinct from surfing-inland
+    expect(skiSummary.bestDay).toBeNull(); // nothing worth doing → null
+    expect(skiSummary.bestScore).toBe(0);
     db.close();
   });
 

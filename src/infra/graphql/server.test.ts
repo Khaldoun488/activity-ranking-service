@@ -98,6 +98,7 @@ const RANKINGS_QUERY = /* GraphQL */ `
       }
       summary {
         activity
+        applicable
         bestDay
         bestScore
       }
@@ -176,12 +177,22 @@ describe('GraphQL server (end-to-end, in-memory)', () => {
     const outdoorSummary = r.summary.find(
       (s: { activity: string }) => s.activity === 'outdoor',
     );
+    expect(outdoorSummary.applicable).toBe(true);
     expect(outdoorSummary.bestDay).not.toBeNull();
     expect(typeof outdoorSummary.bestScore).toBe('number');
+    // Inland → surfing never applicable.
     const surfSummary = r.summary.find(
       (s: { activity: string }) => s.activity === 'surfing',
     );
+    expect(surfSummary.applicable).toBe(false);
     expect(surfSummary.bestDay).toBeNull();
+    // Mild summer week → skiing applicable but no worthwhile day.
+    const skiSummary = r.summary.find(
+      (s: { activity: string }) => s.activity === 'skiing',
+    );
+    expect(skiSummary.applicable).toBe(true);
+    expect(skiSummary.bestDay).toBeNull();
+    expect(skiSummary.bestScore).toBe(0);
   });
 
   it('maps an unknown city to a CITY_NOT_FOUND GraphQL error', async () => {

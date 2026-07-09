@@ -17,14 +17,14 @@ query {
   rankings(city: "Biarritz") {
     location { name country timezone }
     stale
-    summary { activity bestDay bestScore }
+    summary { activity applicable bestDay bestScore }
     days { date activities { activity score applicable rank reasons } }
   }
 }
 ```
 
-Genuine live response (trimmed to the summary + first day; live runs return all 7). This is
-**live Open-Meteo data**, so scores and dates differ day to day:
+Genuine **live Open-Meteo data** (trimmed to summary + first day; live runs return all 7), so
+scores and dates differ day to day — here a July week gives skiing `bestDay: null` (applicable, no day worth it):
 
 ```json
 {
@@ -33,22 +33,22 @@ Genuine live response (trimmed to the summary + first day; live runs return all 
       "location": { "name": "Biarritz", "country": "France", "timezone": "Europe/Paris" },
       "stale": false,
       "summary": [
-        { "activity": "skiing",  "bestDay": "2026-07-08", "bestScore": 0 },
-        { "activity": "surfing", "bestDay": "2026-07-13", "bestScore": 61 },
-        { "activity": "outdoor", "bestDay": "2026-07-09", "bestScore": 89 },
-        { "activity": "indoor",  "bestDay": "2026-07-11", "bestScore": 67 }
+        { "activity": "skiing",  "applicable": true, "bestDay": null,         "bestScore": 0 },
+        { "activity": "surfing", "applicable": true, "bestDay": "2026-07-12", "bestScore": 75 },
+        { "activity": "outdoor", "applicable": true, "bestDay": "2026-07-09", "bestScore": 90 },
+        { "activity": "indoor",  "applicable": true, "bestDay": "2026-07-11", "bestScore": 67 }
       ],
       "days": [
         {
-          "date": "2026-07-08",
+          "date": "2026-07-09",
           "activities": [
             { "activity": "skiing",  "score": 0,  "applicable": true, "rank": 1,
-              "reasons": ["No fresh snowfall", "No base snow on the ground", "25.2°C — too warm, snow won't last", "Wind 13.4km/h"] },
-            { "activity": "surfing", "score": 28, "applicable": true, "rank": 3,
-              "reasons": ["0.68m swell", "6.4s period", "Wind 13.4km/h"] },
-            { "activity": "outdoor", "score": 86, "applicable": true, "rank": 2,
-              "reasons": ["Dry", "25.2°C — too hot", "65% cloud"] },
-            { "activity": "indoor",  "score": 52, "applicable": true, "rank": 6,
+              "reasons": ["No fresh snowfall", "No base snow on the ground", "25.8°C — too warm, snow won't last", "Wind 27.3km/h"] },
+            { "activity": "surfing", "score": 9,  "applicable": true, "rank": 6,
+              "reasons": ["0.56m swell", "7.9s period", "Wind 27.3km/h"] },
+            { "activity": "outdoor", "score": 90, "applicable": true, "rank": 1,
+              "reasons": ["Dry", "25.8°C — too hot", "46% cloud"] },
+            { "activity": "indoor",  "score": 51, "applicable": true, "rank": 7,
               "reasons": ["Fine weather outside — indoor sights still worthwhile"] }
           ]
         }

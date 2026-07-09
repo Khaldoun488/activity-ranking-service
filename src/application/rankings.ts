@@ -44,9 +44,14 @@ export interface RankedDay {
 
 export interface ActivitySummary {
   activity: Activity;
-  /** Date of the best (highest-scoring) applicable day; null if never applicable. */
+  /**
+   * Date of the best worthwhile day; null when nothing is worth doing —
+   * either never applicable (surfing inland) or every day scores 0.
+   */
   bestDay: string | null;
+  /** The best day's score, or 0 when bestDay is null. */
   bestScore: number;
+  /** Whether the activity was applicable on any day (distinct from bestDay). */
   applicable: boolean;
 }
 
@@ -208,23 +213,23 @@ export async function getActivityRankings(
     })),
   }));
 
-  // 4b. Per-activity summary: best applicable day for quick consumption.
+  // 4b. Per-activity summary: best worthwhile day for quick consumption.
+  // bestDay is null when nothing is worth doing — either the activity is never
+  // applicable (e.g. surfing inland) OR every day scores 0 (e.g. skiing in
+  // summer). Only a strictly-positive score counts as a "best day".
   const summaries: ActivitySummary[] = ACTIVITIES.map((activity) => {
     let bestDay: string | null = null;
-    let bestScore = -1;
+    let bestScore = 0;
+    let everApplicable = false;
     for (const s of scored) {
       const sc = s.scores[activity];
+      if (sc.applicable) everApplicable = true;
       if (sc.applicable && sc.score > bestScore) {
         bestScore = sc.score;
         bestDay = s.date;
       }
     }
-    return {
-      activity,
-      bestDay,
-      bestScore: bestDay ? bestScore : 0,
-      applicable: bestDay !== null,
-    };
+    return { activity, bestDay, bestScore, applicable: everApplicable };
   });
 
   return {
